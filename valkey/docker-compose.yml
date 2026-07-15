@@ -17,7 +17,9 @@ services:
     depends_on:
       - valkey
     entrypoint: ["valkey-cli", "-h", "valkey", "monitor"]
-    restart: unless-stopped
+    restart: "no"                  # 不再自动重启
+    stop_signal: SIGKILL           # valkey-cli 不处理 SIGTERM，直接 KILL
+    stop_grace_period: 1s          # 不需要等10秒
     networks:
       - learningplatform
 
